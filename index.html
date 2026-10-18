@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carga Certa | Personal Trainer</title>
+    <meta
+      name="description"
+      content="Projeto de demonstração: landing page de personal trainer com marca fictícia."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/config.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </head>
+
+  <body>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+    <header id="topo" class="topo">
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#inicio" class="nav__marca">Carga Certa</a>
+
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          aria-label="Abrir menu"
+        >
+          <span class="nav__toggle-barra"></span>
+          <span class="nav__toggle-barra"></span>
+          <span class="nav__toggle-barra"></span>
+        </button>
+
+        <div class="nav__menu" id="menu-principal">
+          <ul class="nav__lista">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#acompanhamento">Acompanhamento</a></li>
+            <li><a href="#metodo">Método</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+          <a href="#contato" class="botao" data-whatsapp>Chamar no WhatsApp</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section id="inicio" class="hero" aria-labelledby="titulo-hero">
+        <div class="hero__texto">
+          <p class="hero__etiqueta">Personal Trainer · Brasília-DF</p>
+
+          <h1 id="titulo-hero">Treino com direção. Acompanhamento de perto.</h1>
+
+          <p class="hero__sub" data-placeholder>
+            Consultoria on-line e personal trainer em Brasília. Um plano montado
+            para o seu objetivo e a sua rotina, com orientação em cada etapa.
+          </p>
+
+          <a href="#contato" class="botao" data-whatsapp>Chamar no WhatsApp</a>
+
+          <ul class="hero__apoio">
+            <li>Plano montado para o seu objetivo</li>
+            <li>Orientação em cada etapa</li>
+            <li>Consultoria on-line e personal</li>
+          </ul>
+        </div>
+
+        <div
+          class="hero__foto"
+          role="img"
+          aria-label="Espaço reservado para a foto"
+        >
+          [SUBSTITUIR POR FOTO REAL]
+        </div>
+      </section>
+
+      <section
+        id="identificacao"
+        class="identificacao"
+        aria-labelledby="titulo-identificacao"
+      >
+        <p class="secao__etiqueta">Você se reconhece?</p>
+        <h2 id="titulo-identificacao">
+          Não é falta de esforço. É falta de direção.
+        </h2>
+
+        <p class="identificacao__intro" data-validar>
+          Treinar com vontade é o primeiro passo. Mas sem um plano e sem alguém
+          olhando de perto, fica difícil saber se o esforço está indo para o
+          lugar certo.
+        </p>
+
+        <ul class="identificacao__lista">
+          <li class="cartao" data-validar>
+            <h3>Treino sem plano</h3>
+            <p>Você chega na academia e decide na hora o que fazer.</p>
+          </li>
+          <li class="cartao" data-validar>
+            <h3>Constância difícil</h3>
+            <p>Você começa animado, mas em algum momento a rotina vence.</p>
+          </li>
+          <li class="cartao" data-validar>
+            <h3>Treino sem estrutura</h3>
+            <p>
+              Você não tem certeza de quais exercícios fazer, quanto pesar e
+              quando descansar.
+            </p>
+          </li>
+          <li class="cartao" data-validar>
+            <h3>Falta de acompanhamento</h3>
+            <p>
+              Falta alguém para corrigir, ajustar e dizer qual é o próximo
+              passo.
+            </p>
+          </li>
+          <li class="cartao" data-validar>
+            <h3>Evolução sem medida</h3>
+            <p>
+              Você treina há meses e não sabe dizer se está realmente
+              progredindo.
+            </p>
+          </li>
+          <li class="cartao" data-validar>
+            <h3>Rotina apertada</h3>
+            <p>
+              Trabalho, família e compromissos disputam o mesmo tempo do seu
+              treino.
+            </p>
+          </li>
+        </ul>
+
+        <p class="identificacao__fecho" data-validar>
+          Se alguma dessas situações é a sua, dá para ajustar o caminho.
+        </p>
+      </section>
+
+      <section id="sobre" class="sobre" aria-labelledby="sobre-titulo">
+        <div class="sobre__foto" data-placeholder>
+          [SUBSTITUIR POR FOTO COM ALUNO]
+        </div>
+
+        <div class="sobre__texto">
+          <p class="secao__etiqueta">Sobre</p>
+          <h2 id="sobre-titulo">Quem vai acompanhar seu treino</h2>
+
+          <p data-placeholder>
+            [APRESENTAÇÃO: QUEM E O PERSONAL, DESDE QUANDO ATUA E PUBLICO ALVO]
+          </p>
+          <p data-placeholder>
+            [COMO ELE TRABALHA E O QUE O DIFERENCIA: ACOMPANHAMENTO DE PERTO,
+            AJUSTE DE TREINO, ETC..]
+          </p>
+
+          <ul class="sobre__dados">
+            <li data-placeholder>[CREF, caso queira]</li>
+            <li data-placeholder>[X anos de experiencia]</li>
+            <li>Brasília-DF · Consultoria on-line e personal</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="acompanhamento" aria-labelledby="acompanhamento-titulo">
+        <p class="secao__etiqueta">Acompanhamento</p>
+        <h2 id="acompanhamento-titulo">Escolha como quer treinar</h2>
+        <p class="acompanhamento__intro" data-placeholder>
+          [Frase curta: dois formatos de acompanhamento, o mesmo cuidado com o
+          seu resultado.]
+        </p>
+
+        <ul class="acompanhamento__lista">
+          <li class="cartao">
+            <h3>Consultoria on-line</h3>
+            <p data-placeholder>
+              [Para quem é e como funciona o acompanhamento a distância]
+            </p>
+            <ul class="cartao__itens">
+              <li data-placeholder>
+                [O que está incluso: treino, ajustes, contato]
+              </li>
+              <li data-placeholder>[Prazo ou frequência de ajuste]</li>
+            </ul>
+          </li>
+
+          <li class="cartao">
+            <h3>Personal presencial</h3>
+            <p data-placeholder>
+              [Para quem é e como funciona as aulas em Brasília-DF]
+            </p>
+            <ul class="cartao__itens">
+              <li data-placeholder>
+                [O que está incluso: aulas, correção de execução]
+              </li>
+              <li data-placeholder>[Local e frequência]</li>
+            </ul>
+          </li>
+        </ul>
+
+        <p class="acompanhamento__cta">
+          <a class="botao" href="#contato" data-whatsapp>Chamar no WhatsApp</a>
+        </p>
+      </section>
+
+      <section id="metodo" class="metodo" aria-labelledby="titulo-metodo">
+        <p class="secao__etiqueta">Método</p>
+        <h2 id="titulo-metodo">Ciclo de 45 dias</h2>
+        <p class="metodo__intro" data-placeholder>
+          [Frase curta: um sistema de 45 dias para sair do treino sem direção e
+          chegar a um plano claro.]
+        </p>
+
+        <ul class="metodo__lista">
+          <li class="cartao" data-validar>
+            <h3>Treino</h3>
+            <p data-placeholder>[Descrição curta do pilar]</p>
+          </li>
+          <li class="cartao" data-validar>
+            <h3>Alimentação</h3>
+            <p data-placeholder>[Descrição curta do pilar]</p>
+          </li>
+          <li class="cartao" data-validar>
+            <h3>Recuperação</h3>
+            <p data-placeholder>[Descrição curta do pilar]</p>
+          </li>
+          <li class="cartao" data-validar>
+            <h3>Constância</h3>
+            <p data-placeholder>[Descrição curta do pilar]</p>
+          </li>
+        </ul>
+
+        <h3 class="metodo__subtitulo">Como funcionam os 45 dias</h3>
+        <ol class="metodo__passos">
+          <li>
+            <p data-placeholder>
+              [Etapa 1: diagnóstico e definição do objetivo]
+            </p>
+          </li>
+          <li>
+            <p data-placeholder>
+              [Etapa 2: plano de treino e ajustes durante o período]
+            </p>
+          </li>
+          <li>
+            <p data-placeholder>[Etapa 3: avaliação final e próximo passo]</p>
+          </li>
+        </ol>
+      </section>
+
+      <section
+        id="diferenciais"
+        class="diferenciais"
+        aria-labelledby="titulo-diferenciais"
+      >
+        <p class="secao__etiqueta">Diferenciais</p>
+        <h2 id="titulo-diferenciais">Por que treinar na Carga Certa</h2>
+
+        <ul class="diferenciais__lista">
+          <li data-validar>
+            <h3>Plano para o seu objetivo</h3>
+            <p data-placeholder>
+              [Como o treino é montado para a rotina e a meta de cada aluno]
+            </p>
+          </li>
+          <li data-validar>
+            <h3>Acompanhamento de perto</h3>
+            <p data-placeholder>
+              [Como funcionam a correção e o contato durante o treino]
+            </p>
+          </li>
+          <li data-validar>
+            <h3>Orientação em cada etapa</h3>
+            <p data-placeholder>[Como o aluno sabe qual é o próximo passo]</p>
+          </li>
+          <li data-validar>
+            <h3>On-line ou presencial</h3>
+            <p data-placeholder>[Como o formato se adapta à rotina do aluno]</p>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        id="resultados"
+        class="resultados"
+        aria-labelledby="titulo-resultados"
+      >
+        <p class="secao__etiqueta">Resultados</p>
+        <h2 id="titulo-resultados">Quem treinou com o Personal</h2>
+
+        <ul class="resultados__lista">
+          <li class="cartao">
+            <div class="resultado__foto" data-placeholder>
+              [FOTO AUTORIZADA PELO ALUNO]
+            </div>
+            <p data-placeholder>[Depoimento do aluno, com autorização dele]</p>
+            <p class="resultado__autor" data-placeholder>
+              [Nome do aluno · tempo de acompanhamento]
+            </p>
+          </li>
+          <li class="cartao">
+            <div class="resultado__foto" data-placeholder>
+              [FOTO AUTORIZADA PELO ALUNO]
+            </div>
+            <p data-placeholder>[Depoimento do aluno, com autorização dele]</p>
+            <p class="resultado__autor" data-placeholder>
+              [Nome do aluno · tempo de acompanhamento]
+            </p>
+          </li>
+          <li class="cartao">
+            <div class="resultado__foto" data-placeholder>
+              [FOTO AUTORIZADA PELO ALUNO]
+            </div>
+            <p data-placeholder>[Depoimento do aluno, com autorização dele]</p>
+            <p class="resultado__autor" data-placeholder>
+              [Nome do aluno · tempo de acompanhamento]
+            </p>
+          </li>
+        </ul>
+
+        <p class="resultados__aviso" data-validar>
+          Os resultados variam de pessoa para pessoa e dependem de dedicação,
+          rotina e o objetivo de cada pessoa.
+        </p>
+      </section>
+
+      <section id="cta" class="cta" aria-labelledby="titulo-cta">
+        <h2 id="titulo-cta">
+          Aparecer, tentar e confiar no processo. O resto a gente constrói
+          junto.
+        </h2>
+        <p class="cta__texto" data-placeholder>
+          [Frase de apoio: chame no Whatsapp para agendar a aula experimental ou
+          a conversa de diagnóstico.]
+        </p>
+        <a href="#contato" class="botao" data-whatsapp>Chamar no WhatsApp</a>
+        <p class="cta__nota" data-placeholder>
+          [Nota opcional: tempo de resposta ou horário de atendimento]
+        </p>
+      </section>
+
+      <section id="faq" class="faq" aria-labelledby="titulo-faq">
+        <p class="secao__etiqueta">FAQ</p>
+        <h2 id="titulo-faq">Perguntas frequentes</h2>
+
+        <div class="faq__lista">
+          <details class="faq__item" open data-validar>
+            <summary>Preciso ter experiência para começar?</summary>
+            <div class="faq__resposta">
+              <p data-placeholder>[Resposta do Personal]</p>
+            </div>
+          </details>
+
+          <details class="faq__item" data-validar>
+            <summary>Como funciona a consultoria on-line?</summary>
+            <div class="faq__resposta">
+              <p data-placeholder>[Resposta do Personal]</p>
+            </div>
+          </details>
+
+          <details class="faq__item" data-validar>
+            <summary>Como funciona o personal presencial?</summary>
+            <div class="faq__resposta">
+              <p data-placeholder>[Resposta do Personal]</p>
+            </div>
+          </details>
+
+          <details class="faq__item" data-validar>
+            <summary>
+              Como agendo a aula experimental ou a conversa de diagnóstico?
+            </summary>
+            <div class="faq__resposta">
+              <p data-placeholder>[Resposta do Personal]</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section
+        id="instagram"
+        class="instagram"
+        aria-labelledby="titulo-instagram"
+      >
+        <p class="secao__etiqueta">Portfólio</p>
+        <h2 id="titulo-instagram">Veja outros projetos</h2>
+        <p class="instagram__texto">
+          Esta página é um projeto de demonstração. Conheça outros trabalhos no
+          meu portfólio.
+        </p>
+        <a
+          class="botao botao--contorno"
+          href="https://arthurlago07.github.io/Portfolio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Ver portfólio</a
+        >
+      </section>
+
+      <section id="contato" class="contato" aria-labelledby="titulo-contato">
+        <p class="secao__etiqueta">Contato</p>
+        <h2 id="titulo-contato">Vamos conversar sobre o seu treino</h2>
+
+        <dl class="contato__dados">
+          <div class="contato__item">
+            <dt>WhatsApp</dt>
+            <dd data-placeholder>[Número com DDD]</dd>
+          </div>
+          <div class="contato__item">
+            <dt>Local de atendimento</dt>
+            <dd data-placeholder>[Endereço ou região em Brasília-DF]</dd>
+          </div>
+          <div class="contato__item">
+            <dt>Horários</dt>
+            <dd data-placeholder>[Dias e horários de atendimento]</dd>
+          </div>
+        </dl>
+
+        <a href="#contato" class="botao" data-whatsapp>Chamar no WhatsApp</a>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>
+        Carga Certa é uma marca fictícia, criada como projeto de demonstração.
+      </p>
+      <p>Desenvolvido por Arthur Lago Ximenes.</p>
+      <p>© <span id="ano-atual">2026</span> Arthur Lago Ximenes</p>
+    </footer>
+  </body>
+</html>
