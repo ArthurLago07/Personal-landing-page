@@ -1,0 +1,744 @@
+/* Estilos do site Tio Vini Oliveira */
+
+/* 1. Variáveis (cores, fontes, medidas) */
+:root {
+    --azul-marinho: #0b2a4a;
+    --azul-noite: #0a1e36;
+    --azul-aco: #5b7fa6;
+    --off-white: #f3f1ec;
+    --areia: #e8e1d5;
+    --grafite: #121417;
+    --branco: #ffffff;
+    --vermelho: #c23b2e;
+    --azul-claro: #9db7d3;
+
+    --fonte-titulo: "Barlow Condensed", "Oswald", Impact, sans-serif;
+    --fonte-texto: "Poppins", system-ui, sans-serif;
+
+    --espaco-secao: 4rem;
+    --largura-maxima: 72rem;
+    --margem-lateral: 1.25rem;
+    --altura-topo: 4rem;
+}
+
+/* 2. Reset de estilos */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--altura-topo);
+}
+
+body {
+    margin: 0;
+    padding-top: var(--altura-topo);
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--grafite);
+    background: var(--off-white);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--azul-aco);
+    outline-offset: 3px;
+}
+
+/* 3. Tipografia */
+h1,
+h2 {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin: 0 0 1rem;
+    letter-spacing: 0.01em;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+/* 4. Link "Pular para o conteúdo" (acessibilidade) */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--vermelho);
+    color: var(--branco);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* 5. Seções */
+main>section {
+    padding: var(--espaco-secao) max(var(--margem-lateral), calc((100% - var(--largura-maxima)) / 2));
+}
+
+/* Seções escuras */
+#inicio,
+#cta {
+    background: var(--azul-marinho);
+    color: var(--branco);
+}
+
+/* Seções areia (alternância de ritmo) */
+#sobre,
+#metodo,
+#resultados,
+#instagram {
+    background: var(--areia);
+}
+
+/* 6. Conteúdo provisório (visível só enquanto desenvolvo) */
+[data-placeholder] {
+    padding: 0.5rem 0.75rem;
+    border: 2px dashed var(--vermelho);
+    background: rgba(194, 59, 46, 0.08);
+}
+
+/* 7. Botão */
+.botao {
+    display: inline-block;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--vermelho);
+    color: var(--branco);
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.botao:hover {
+    background: #a52f24;
+    transform: translateY(-2px);
+}
+
+/* 8. Navbar */
+.topo {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--altura-topo);
+    background: var(--azul-noite);
+    color: var(--branco);
+}
+
+.nav {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: max(var(--margem-lateral), calc((100% - var(--largura-maxima)) / 2));
+}
+
+.nav__marca {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Botão hambúrguer */
+.nav__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.nav__toggle-barra {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: var(--branco);
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-barra:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-barra:nth-child(2) {
+    opacity: 0;
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-barra:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Menu: fechado por padrão no celular */
+.nav__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 1rem var(--margem-lateral) 1.5rem;
+    background: var(--azul-noite);
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.nav__menu--aberto {
+    display: flex;
+}
+
+.nav__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav__lista a {
+    display: block;
+    padding: 0.75rem 0;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.nav__lista a:hover {
+    color: var(--areia);
+}
+
+/* 9. Hero */
+.hero {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.hero__etiqueta {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--azul-claro);
+}
+
+.hero__sub {
+    max-width: 36rem;
+    font-size: 1.125rem;
+}
+
+.hero .botao {
+    margin-top: 0.5rem;
+}
+
+.hero__apoio {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.hero__apoio li {
+    padding-left: 1rem;
+    border-left: 3px solid var(--vermelho);
+    font-size: 0.95rem;
+}
+
+.hero__foto {
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--areia);
+    background: var(--azul-noite);
+    border: 2px dashed var(--azul-aco);
+    border-radius: 4px;
+}
+
+/* 10. Identificação */
+.secao__etiqueta {
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--azul-marinho);
+}
+
+.identificacao__intro {
+    max-width: 40rem;
+    font-size: 1.125rem;
+}
+
+.identificacao__lista {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+.identificacao__fecho {
+    margin: 2.5rem 0 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--azul-marinho);
+}
+
+/* Cartão (reutilizável nas próximas seções) */
+.cartao {
+    padding: 1.5rem;
+    background: var(--branco);
+    border: 1px solid rgba(11, 42, 74, 0.15);
+    border-top: 4px solid var(--azul-marinho);
+    border-radius: 4px;
+}
+
+.cartao h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: var(--azul-marinho);
+}
+
+.cartao p {
+    margin: 0;
+}
+
+/*11. Sobre*/
+.sobre {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.sobre__foto {
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.sobre__dados {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.sobre__dados li {
+    padding-left: 1rem;
+    border-left: 3px solid var(--azul-marinho);
+    font-size: 0.95rem;
+}
+
+/*12. Acompanhamento*/
+.acompanhamento__intro {
+    max-width: 40rem;
+    font-size: 1.25rem;
+}
+
+.acompanhamento__lista {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+.cartao__itens {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.cartao__intens li {
+    padding-left: 1rem;
+    border-left: 3px solid var(--vermelho);
+}
+
+.acompanhamento__cta {
+    margin: 2.5rem 0 0;
+}
+
+/*13. Método */
+.metodo__intro {
+    max-width: 40rem;
+    font-size: 1.125rem;
+}
+
+.metodo__lista {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+}
+
+.metodo__subtitulo {
+    margin: 3rem 0 1.5rem;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.75rem;
+    text-transform: uppercase;
+    color: var(--azul-marinho);
+}
+
+.metodo__passos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    counter-reset: passo;
+}
+
+.metodo__passos li {
+    position: relative;
+    padding-left: 3.5rem;
+    counter-increment: passo;
+}
+
+.metodo__passos li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--branco);
+    background: var(--azul-marinho);
+    border-radius: 50%;
+}
+
+.metodo__passos p {
+    margin: 0;
+}
+
+/*14. Diferenciais */
+.diferenciais__lista {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+
+.diferenciais__lista li {
+    padding-left: 1.25rem;
+    border-left: 4px solid var(--vermelho);
+}
+
+.diferenciais__lista h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: var(--azul-marinho);
+}
+
+.diferenciais__lista p {
+    margin: 0;
+}
+
+/*15. Resultados*/
+.resultados__lista {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+
+.resultado__foto {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.cartao .resultado__autor {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--azul-marinho);
+}
+
+.resultados__aviso {
+    margin: 2rem 0 0;
+    font-size: 0.85rem;
+}
+
+/*16. CTA final*/
+.cta {
+    text-align: center;
+}
+
+.cta h2 {
+    max-width: 40rem;
+    margin-inline: auto;
+}
+
+.cta__texto {
+    max-width: 36rem;
+    margin-inline: auto;
+    font-size: 1.125rem;
+}
+
+.cta .botao {
+    margin-top: 0.5rem;
+}
+
+.cta__nota {
+    max-width: 28rem;
+    margin: 1.5rem auto 0;
+    font-size: 0.85rem;
+    color: var(--areia);
+}
+
+/* 17. FAQ */
+.faq__lista {
+    max-width: 48rem;
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.faq__item {
+    background: var(--branco);
+    border: 1px solid rgba(11, 42, 74, 0.15);
+    border-left: 4px solid var(--azul-marinho);
+    border-radius: 4px;
+}
+
+.faq__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq__item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq__item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--vermelho);
+}
+
+.faq__item[open] summary::after {
+    content: "−";
+}
+
+.faq__resposta {
+    padding: 0 1.25rem 1.25rem;
+}
+
+.faq__resposta p {
+    margin: 0;
+}
+
+/* 18. Instagram */
+.instagram__texto {
+    max-width: 36rem;
+    font-size: 1.125rem;
+}
+
+.botao--contorno {
+    background: transparent;
+    color: var(--azul-marinho);
+    border: 2px solid var(--azul-marinho);
+}
+
+.botao--contorno:hover {
+    background: var(--azul-marinho);
+    color: var(--branco);
+}
+
+/* 19. Contato */
+.contato__dados {
+    margin: 2.5rem 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+}
+
+.contato__item {
+    padding-left: 1rem;
+    border-left: 3px solid var(--azul-marinho);
+}
+
+.contato__item dt {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--azul-marinho);
+}
+
+.contato__item dd {
+    margin: 0.25rem 0 0;
+}
+
+/* 20. Rodapé */
+.rodape {
+    padding: 2.5rem max(var(--margem-lateral), calc((100% - var(--largura-maxima)) / 2));
+    background: var(--azul-noite);
+    color: var(--branco);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.rodape p {
+    margin: 0 0 0.5rem;
+}
+
+.rodape p:last-child {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--areia);
+}
+
+/* ===== Telas maiores (sempre no final, em ordem crescente) ===== */
+
+/* Tablet */
+@media (min-width: 48rem) {
+    :root {
+        --espaco-secao: 6rem;
+        --margem-lateral: 2rem;
+    }
+}
+
+/* Hero em duas colunas */
+@media (min-width: 64rem) {
+    .hero {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 4rem;
+        min-height: 36rem;
+    }
+
+    .hero__foto {
+        max-width: none;
+    }
+
+    .sobre {
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 4rem;
+    }
+
+    .sobre__foto {
+        max-width: none;
+    }
+}
+
+/* Desktop: menu aberto na horizontal */
+@media (min-width: 80rem) {
+    .nav__toggle {
+        display: none;
+    }
+
+    .nav__menu {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 0;
+        background: none;
+    }
+
+    .nav__lista {
+        flex-direction: row;
+        gap: 1.25rem;
+    }
+
+    .nav__lista a {
+        padding: 0.5rem 0;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    .nav__menu .botao {
+        min-height: 2.5rem;
+        padding: 0.5rem 1.25rem;
+        white-space: nowrap;
+    }
+}
