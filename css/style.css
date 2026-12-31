@@ -115,13 +115,6 @@ main>section {
     background: var(--areia);
 }
 
-/* 6. Conteúdo provisório (visível só enquanto desenvolvo) */
-[data-placeholder] {
-    padding: 0.5rem 0.75rem;
-    border: 2px dashed var(--vermelho);
-    background: rgba(194, 59, 46, 0.08);
-}
-
 /* 7. Botão */
 .botao {
     display: inline-block;
@@ -279,20 +272,14 @@ main>section {
     font-size: 0.95rem;
 }
 
-.hero__foto {
+.hero__foto,
+.sobre__foto {
+    display: block;
     width: 100%;
     max-width: 22rem;
     margin-inline: auto;
     aspect-ratio: 4 / 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--areia);
-    background: var(--azul-noite);
-    border: 2px dashed var(--azul-aco);
+    object-fit: cover;
     border-radius: 4px;
 }
 
@@ -357,18 +344,6 @@ main>section {
     align-items: center;
 }
 
-.sobre__foto {
-    width: 100%;
-    max-width: 22rem;
-    margin-inline: auto;
-    aspect-ratio: 4 / 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: 0.85rem;
-}
-
 .sobre__dados {
     list-style: none;
     margin: 2rem 0 0;
@@ -407,7 +382,7 @@ main>section {
     font-size: 0.95rem;
 }
 
-.cartao__intens li {
+.cartao__itens li {
     padding-left: 1rem;
     border-left: 3px solid var(--vermelho);
 }
@@ -513,22 +488,6 @@ main>section {
     display: grid;
     gap: 1.5rem;
     grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-}
-
-.resultado__foto {
-    aspect-ratio: 4 / 5;
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    justify-items: center;
-    text-align: center;
-    font-size: 0.85rem;
-}
-
-.cartao .resultado__autor {
-    margin-top: 1rem;
-    font-weight: 600;
-    color: var(--azul-marinho);
 }
 
 .resultados__aviso {
