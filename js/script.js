@@ -1,4 +1,4 @@
-// Scripts do site Tio Vini Oliveira
+// Scripts do site Carga Certa
 
 // Menu mobile
 const botaoMenu = document.querySelector('.nav__toggle');
@@ -30,11 +30,12 @@ document.addEventListener('keydown', (evento) => {
     }
 });
 
-//Botões de Whatsapp
+
+// Botões de WhatsApp
 function configurarWhatsapp() {
     if (!CONFIG.whatsappNumero) return;
 
-    const mensagem = encodeURIComponent(CONFIG.whatsappmensagem);
+    const mensagem = encodeURIComponent(CONFIG.whatsappMensagem);
     const link = `https://wa.me/${CONFIG.whatsappNumero}?text=${mensagem}`;
 
     document.querySelectorAll('[data-whatsapp]').forEach((botao) => {
@@ -42,18 +43,14 @@ function configurarWhatsapp() {
         botao.target = '_blank';
         botao.rel = 'noopener noreferrer';
     });
-
-    // Reinicia o menu ao passar para o layout de desktop
-    window.matchMedia('(min-width: 80rem)').addEventListener('change', (evento) => {
-        if (evento.matches) definirMenu(false);
-    });
-
-    // Ano do rodapé
-    const anoAtual = document.querySelector('#ano-atual');
-
-    if (anoAtual) {
-        anoAtual.textContent = new Date().getFullYear();
-    }
 }
+
+// Reinicia o menu ao passar para o layout de desktop
+window.matchMedia('(min-width: 80rem)').addEventListener('change', (evento) => {
+    if (evento.matches) definirMenu(false);
+});
+
+// Ano do rodapé
+document.querySelector('#ano-atual').textContent = new Date().getFullYear();
 
 configurarWhatsapp();
